@@ -1,6 +1,11 @@
 # Unreal PO Localization Tool
 
-A small desktop utility for Unreal Engine localization workflows version 5.7.4. It helps you export PO strings to CSV, validate translated CSV files, and import translations back into PO files.
+UnrealPOConverter is an open-source utility for working with Unreal Engine localization (.po) files and is tested with Unreal Engine 5.7.4(and expected to work with recent UE5 versions) and Windows 11. It helps you export PO strings to CSV, validate translated CSV files, and import translations back into PO files.
+The goal is to provide a reliable round-trip workflow between .po and .csv. After translating the .csv file, UnrealPOConverter reconstructs a .po file that preserves the original structure, allowing Unreal Engine to import the translations correctly without breaking the localization data.
+
+<img width="946" height="730" alt="image" src="https://github.com/user-attachments/assets/8a9c2361-0e39-4145-acf8-f0f920623996" />
+
+
 
 ## Features
 
@@ -49,3 +54,11 @@ python main.py
 - The app expects Unreal-style PO headers and entries.
 - CSV files must use the header: `Key,Source,Original,Translation`.
 - Translation import updates the PO file and preserves the source header.
+- The source `.po` file should be the original file exported by Unreal Engine without manual modifications.
+- Do not reorder, remove, or rename CSV rows or columns. Only modify the `Translation` column.
+
+## License
+
+This project is licensed under the MIT License. See the `LICENSE` file for details.
+
+Copyright (c) 2026 Sergio Lindes Molina
